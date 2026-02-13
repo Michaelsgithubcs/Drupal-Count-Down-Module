@@ -3,12 +3,13 @@ status: true
 dependencies:
   module:
     - node
+    - options
 id: node.field_countdown_hide_on_expiry
 field_name: field_countdown_hide_on_expiry
 entity_type: node
 type: boolean
 settings: {  }
-module: core
+module: options
 locked: false
 cardinality: 1
 translatable: true

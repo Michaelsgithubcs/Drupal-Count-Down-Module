@@ -9,4 +9,8 @@ configure: site_countdown.settings
 # Dependencies
 dependencies:
   - drupal:block
+  - drupal:node
   - drupal:datetime
+  - drupal:link
+  - drupal:options
+  - drupal:text

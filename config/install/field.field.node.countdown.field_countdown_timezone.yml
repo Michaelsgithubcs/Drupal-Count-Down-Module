@@ -18,5 +18,5 @@ default_value:
   0:
     value: utc
 default_value_callback: ''
-settings:
+settings: { }
 field_type: list_string
