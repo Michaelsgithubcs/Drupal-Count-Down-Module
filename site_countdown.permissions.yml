@@ -1,0 +1,9 @@
+# Permissions for managing countdowns
+administer countdowns:
+  title: 'Administer countdowns'
+  description: 'Create, edit, and delete countdown timers.'
+  restrict access: true
+
+view countdown timers:
+  title: 'View countdown timers'
+  description: 'View active countdown timers on the site.'

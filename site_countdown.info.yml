@@ -1,0 +1,12 @@
+name: Site Countdown
+type: module
+description: 'Provides a themable, responsive countdown timer for the site header with full admin controls.'
+core_version_requirement: ^10 || ^11
+package: Custom
+
+configure: site_countdown.settings
+
+# Dependencies
+dependencies:
+  - drupal:block
+  - drupal:datetime

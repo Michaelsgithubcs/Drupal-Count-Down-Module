@@ -1,0 +1,41 @@
+# Countdown entity routes
+entity.countdown.collection:
+  path: '/admin/structure/countdown'
+  defaults:
+    _entity_list: 'countdown'
+    _title: 'Countdowns'
+  requirements:
+    _permission: 'administer countdowns'
+
+entity.countdown.add_form:
+  path: '/admin/structure/countdown/add'
+  defaults:
+    _entity_form: 'countdown.add'
+    _title: 'Add countdown'
+  requirements:
+    _permission: 'administer countdowns'
+
+entity.countdown.edit_form:
+  path: '/admin/structure/countdown/{countdown}/edit'
+  defaults:
+    _entity_form: 'countdown.edit'
+    _title: 'Edit countdown'
+  requirements:
+    _permission: 'administer countdowns'
+
+entity.countdown.delete_form:
+  path: '/admin/structure/countdown/{countdown}/delete'
+  defaults:
+    _entity_form: 'countdown.delete'
+    _title: 'Delete countdown'
+  requirements:
+    _permission: 'administer countdowns'
+
+# Settings form route
+site_countdown.settings:
+  path: '/admin/config/content/countdown'
+  defaults:
+    _form: '\Drupal\site_countdown\Form\CountdownSettingsForm'
+    _title: 'Countdown Settings'
+  requirements:
+    _permission: 'administer site configuration'

@@ -1,0 +1,90 @@
+{#
+/**
+ * @file
+ * Default theme implementation for a countdown timer.
+ *
+ * Available variables:
+ * - countdown: The countdown entity.
+ * - title: The countdown title.
+ * - subtext: Optional subtext for the countdown.
+ * - is_expired: Boolean indicating if the countdown has expired.
+ * - expiry_message: Message to display when expired.
+ * - hide_on_expiry: Whether to hide the countdown when expired.
+ * - has_link: Whether the countdown has a link.
+ * - link_url: The URL for the link.
+ * - link_text: The text for the link.
+ * - link_is_external: Whether the link is external.
+ * - countdown_id: The machine name of the countdown.
+ * - attributes: HTML attributes for the containing element.
+ *
+ * @see template_preprocess_countdown()
+ * @see site_countdown_preprocess_countdown()
+ *
+ * @ingroup themeable
+ */
+#}
+<div{{ attributes }}>
+  <div class="site-countdown__inner">
+    
+    {# Title and Subtext #}
+    <div class="site-countdown__header">
+      {% if has_link %}
+        <a href="{{ link_url }}" class="site-countdown__title-link"{% if link_is_external %} target="_blank" rel="noopener noreferrer"{% endif %}>
+          <h2 class="site-countdown__title">{{ title|raw }}</h2>
+        </a>
+      {% else %}
+        <h2 class="site-countdown__title">{{ title|raw }}</h2>
+      {% endif %}
+      
+      {% if subtext %}
+        <p class="site-countdown__subtext">{{ subtext|raw }}</p>
+      {% endif %}
+    </div>
+
+    {# Countdown Display #}
+    {% if not is_expired %}
+      <div class="site-countdown__timer" data-countdown-target="{{ target_date }}" data-countdown-timezone="{{ timezone }}">
+        <div class="site-countdown__unit">
+          <span class="site-countdown__value" data-countdown-days>0</span>
+          <span class="site-countdown__label">{{ 'Days'|t }}</span>
+        </div>
+        <div class="site-countdown__unit">
+          <span class="site-countdown__value" data-countdown-hours>0</span>
+          <span class="site-countdown__label">{{ 'Hours'|t }}</span>
+        </div>
+        <div class="site-countdown__unit">
+          <span class="site-countdown__value" data-countdown-minutes>0</span>
+          <span class="site-countdown__label">{{ 'Minutes'|t }}</span>
+        </div>
+        <div class="site-countdown__unit">
+          <span class="site-countdown__value" data-countdown-seconds>0</span>
+          <span class="site-countdown__label">{{ 'Seconds'|t }}</span>
+        </div>
+      </div>
+    {% else %}
+      {# Expired state #}
+      {% if not hide_on_expiry %}
+        <div class="site-countdown__expired">
+          {% if expiry_message %}
+            <p class="site-countdown__expiry-message">{{ expiry_message|raw }}</p>
+          {% else %}
+            <p class="site-countdown__expiry-message">{{ 'This countdown has ended.'|t }}</p>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endif %}
+
+    {# Optional Link Button #}
+    {% if has_link and link_text %}
+      <div class="site-countdown__action">
+        <a href="{{ link_url }}" class="site-countdown__button"{% if link_is_external %} target="_blank" rel="noopener noreferrer"{% endif %}>
+          {{ link_text }}
+          {% if link_is_external %}
+            <span class="visually-hidden">{{ '(opens in new window)'|t }}</span>
+          {% endif %}
+        </a>
+      </div>
+    {% endif %}
+
+  </div>
+</div>

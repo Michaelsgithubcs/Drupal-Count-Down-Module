@@ -1,0 +1,102 @@
+<?php
+
+/**
+ * @file
+ * Contains site_countdown.module.
+ */
+
+use Drupal\Core\Routing\RouteMatchInterface;
+
+/**
+ * Implements hook_help().
+ */
+function site_countdown_help($route_name, RouteMatchInterface $route_match) {
+  switch ($route_name) {
+    case 'help.page.site_countdown':
+      $output = '';
+      $output .= '<h3>' . t('About') . '</h3>';
+      $output .= '<p>' . t('The Site Countdown module provides a themable, responsive countdown timer that can be displayed in your site header.') . '</p>';
+      $output .= '<h3>' . t('Uses') . '</h3>';
+      $output .= '<dl>';
+      $output .= '<dt>' . t('Creating Countdowns') . '</dt>';
+      $output .= '<dd>' . t('Site administrators can create countdown timers at <a href=":url">Content > Add content > Countdown</a>. Each countdown can have a title, subtext, target date/time, optional link, and expiry settings.', [':url' => '/node/add/countdown']) . '</dd>';
+      $output .= '<dt>' . t('Displaying Countdowns') . '</dt>';
+      $output .= '<dd>' . t('Place the "Site Countdown Timer" block in your site header region. The module displays the published countdown with the lowest weight, or if weights are equal, the one expiring soonest.') . '</dd>';
+      $output .= '<dt>' . t('Theming') . '</dt>';
+      $output .= '<dd>' . t('Override the countdown.html.twig template in your theme to customize the display, or override the CSS in css/countdown.css.') . '</dd>';
+      $output .= '</dl>';
+      return $output;
+
+    case 'node.add_page':
+      if ($route_match->getParameter('node_type') === 'countdown') {
+        return '<p>' . t('Create a new countdown timer. Set the target date and customize the display options.') . '</p>';
+      }
+      break;
+  }
+}
+
+/**
+ * Implements hook_theme().
+ */
+function site_countdown_theme() {
+  return [
+    'countdown' => [
+      'variables' => [
+        'title' => NULL,
+        'target_date' => NULL,
+        'timezone' => 'UTC',
+        'subtext' => NULL,
+        'link_url' => NULL,
+        'link_text' => NULL,
+        'expiry_message' => NULL,
+        'is_expired' => FALSE,
+        'has_link' => FALSE,
+        'link_is_external' => FALSE,
+        'hide_on_expiry' => FALSE,
+        'theme_settings' => [],
+        'block_configuration' => NULL,
+        'countdown_style' => NULL,
+      ],
+      'template' => 'countdown',
+    ],
+  ];
+}
+
+
+
+/**
+ * Implements hook_preprocess_HOOK() for countdown template.
+ */
+function site_countdown_preprocess_countdown(&$variables) {
+  // Extract variables (Drupal automatically strips # prefix from render array)
+  $target_date = $variables['target_date'] ?? NULL;
+  $timezone = $variables['timezone'] ?? 'UTC';
+  $expiry_message = $variables['expiry_message'] ?? NULL;
+  
+  // Get theme settings from block configuration
+  $block_config = $variables['block_configuration'] ?? [];
+
+  // Apply inline styles from block configuration
+  if (!empty($variables['countdown_style'])) {
+    $variables['attributes']['style'] = $variables['countdown_style'];
+  }
+  
+  // Add countdown data to JavaScript settings
+  $variables['#attached']['drupalSettings']['siteCountdown'] = [
+    'targetDate' => $target_date,
+    'timezone' => $timezone,
+    'expiryMessage' => $expiry_message,
+  ];
+
+  // Add CSS classes
+  $variables['attributes']['class'][] = 'site-countdown';
+  if ($variables['is_expired'] ?? FALSE) {
+    $variables['attributes']['class'][] = 'site-countdown--expired';
+  }
+  else {
+    $variables['attributes']['class'][] = 'site-countdown--active';
+  }
+
+  // Add unique ID for JavaScript targeting
+  $variables['attributes']['id'] = 'site-countdown-' . uniqid();
+}

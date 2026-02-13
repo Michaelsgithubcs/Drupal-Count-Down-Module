@@ -1,0 +1,87 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for the Site Countdown module.
+ */
+
+/**
+ * Implements hook_install().
+ */
+function site_countdown_install() {
+  // Set a helpful message after installation.
+  \Drupal::messenger()->addStatus(t('Site Countdown module has been installed successfully! Visit <a href="@url">Structure > Countdowns</a> to create your first countdown timer.', [
+    '@url' => '/admin/structure/countdown',
+  ]));
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function site_countdown_uninstall() {
+  // Clean up any remaining configuration.
+  \Drupal::messenger()->addStatus(t('Site Countdown module has been uninstalled. All countdown configurations have been removed.'));
+}
+
+/**
+ * Implements hook_requirements().
+ */
+function site_countdown_requirements($phase) {
+  $requirements = [];
+
+  if ($phase == 'runtime') {
+    // Check if there are any active countdowns.
+    $countdown_storage = \Drupal::entityTypeManager()->getStorage('countdown');
+    $active_countdowns = $countdown_storage->loadByProperties(['status' => TRUE]);
+
+    if (empty($active_countdowns)) {
+      $requirements['site_countdown_active'] = [
+        'title' => t('Site Countdown'),
+        'value' => t('No active countdowns'),
+        'description' => t('There are currently no active countdown timers. <a href="@url">Create a countdown</a> to get started.', [
+          '@url' => '/admin/structure/countdown/add',
+        ]),
+        'severity' => REQUIREMENT_INFO,
+      ];
+    }
+    else {
+      $count = count($active_countdowns);
+      $requirements['site_countdown_active'] = [
+        'title' => t('Site Countdown'),
+        'value' => \Drupal::translation()->formatPlural(
+          $count,
+          '1 active countdown',
+          '@count active countdowns'
+        ),
+        'description' => t('<a href="@url">Manage countdowns</a>', [
+          '@url' => '/admin/structure/countdown',
+        ]),
+        'severity' => REQUIREMENT_OK,
+      ];
+    }
+
+    // Check if the block is placed.
+    $block_storage = \Drupal::entityTypeManager()->getStorage('block');
+    $blocks = $block_storage->loadByProperties(['plugin' => 'countdown_block']);
+
+    if (empty($blocks)) {
+      $requirements['site_countdown_block'] = [
+        'title' => t('Site Countdown Block'),
+        'value' => t('Block not placed'),
+        'description' => t('The countdown block is not currently placed in any region. <a href="@url">Place the block</a> to display countdowns on your site.', [
+          '@url' => '/admin/structure/block',
+        ]),
+        'severity' => REQUIREMENT_WARNING,
+      ];
+    }
+    else {
+      $requirements['site_countdown_block'] = [
+        'title' => t('Site Countdown Block'),
+        'value' => t('Block is placed'),
+        'severity' => REQUIREMENT_OK,
+      ];
+    }
+  }
+
+  return $requirements;
+}

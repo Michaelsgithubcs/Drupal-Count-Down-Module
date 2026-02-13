@@ -1,0 +1,101 @@
+# Schema for countdown configuration entity
+site_countdown.countdown.*:
+  type: config_entity
+  label: 'Countdown'
+  mapping:
+    id:
+      type: string
+      label: 'ID'
+    label:
+      type: label
+      label: 'Label'
+    uuid:
+      type: string
+      label: 'UUID'
+    status:
+      type: boolean
+      label: 'Status'
+    subtext:
+      type: text
+      label: 'Subtext'
+    target_date:
+      type: string
+      label: 'Target date'
+    timezone:
+      type: string
+      label: 'Timezone'
+    link_url:
+      type: string
+      label: 'Link URL'
+    link_text:
+      type: string
+      label: 'Link text'
+    expiry_message:
+      type: text
+      label: 'Expiry message'
+    hide_on_expiry:
+      type: boolean
+      label: 'Hide on expiry'
+    weight:
+      type: integer
+      label: 'Weight'
+
+# Block configuration schema
+block.settings.countdown_block:
+  type: block_settings
+  label: 'Countdown block'
+  mapping:
+    # Color settings
+    background_color:
+      type: string
+      label: 'Background color'
+    text_color:
+      type: string
+      label: 'Text color'
+    accent_color:
+      type: string
+      label: 'Accent color'
+    number_color:
+      type: string
+      label: 'Number color'
+    label_color:
+      type: string
+      label: 'Label color'
+    
+    # Typography settings
+    font_family:
+      type: string
+      label: 'Font family'
+    number_font_size:
+      type: string
+      label: 'Number font size'
+    label_font_size:
+      type: string
+      label: 'Label font size'
+    
+    # Spacing settings
+    padding:
+      type: string
+      label: 'Padding'
+    border_radius:
+      type: string
+      label: 'Border radius'
+    unit_spacing:
+      type: string
+      label: 'Unit spacing'
+    
+    # Border settings
+    border_width:
+      type: string
+      label: 'Border width'
+    border_color:
+      type: string
+      label: 'Border color'
+    
+    cache:
+      type: mapping
+      label: 'Cache settings'
+      mapping:
+        max_age:
+          type: integer
+          label: 'Maximum age'

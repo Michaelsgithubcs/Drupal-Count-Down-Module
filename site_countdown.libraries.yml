@@ -1,0 +1,10 @@
+countdown:
+  version: VERSION
+  css:
+    theme:
+      css/countdown.css: { preprocess: false }
+  js:
+    js/countdown.js: { preprocess: false }
+  dependencies:
+    - core/drupal
+    - core/drupalSettings

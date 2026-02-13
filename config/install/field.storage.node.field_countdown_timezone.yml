@@ -1,0 +1,29 @@
+langcode: en-gb
+status: true
+dependencies:
+  module:
+    0: node
+    1: options
+id: node.field_countdown_timezone
+field_name: field_countdown_timezone
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    0:
+      value: johannesburg
+      label: Johannesburg
+    1:
+      value: africa_johannesburg
+      label: Africa/Johannesburg
+    2:
+      value: utc
+      label: UTC
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes:
+persist_with_no_fields: false
+custom_storage: false

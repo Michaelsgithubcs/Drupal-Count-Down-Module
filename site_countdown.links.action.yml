@@ -1,0 +1,6 @@
+# Action links for countdown administration
+entity.countdown.add_form:
+  route_name: entity.countdown.add_form
+  title: 'Add countdown'
+  appears_on:
+    - entity.countdown.collection

@@ -1,0 +1,22 @@
+langcode: en-gb
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_countdown_hide_on_expiry
+    - node.type.countdown
+id: node.countdown.field_countdown_hide_on_expiry
+field_name: field_countdown_hide_on_expiry
+entity_type: node
+bundle: countdown
+label: 'Hide countdown after expiration'
+description: 'If checked, this countdown will not appear on the site after its target date has passed. If unchecked, it will continue to show with the expiration message below.'
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'Yes'
+  off_label: 'No'
+field_type: boolean

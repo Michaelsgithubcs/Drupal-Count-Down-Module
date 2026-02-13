@@ -1,0 +1,14 @@
+# Menu links for countdown administration
+entity.countdown.collection:
+  title: 'Countdowns'
+  route_name: entity.countdown.collection
+  description: 'Manage countdown timers for the site header.'
+  parent: system.admin_structure
+  weight: 10
+
+site_countdown.settings:
+  title: 'Countdown Settings'
+  route_name: site_countdown.settings
+  description: 'Configure countdown timer appearance and behavior.'
+  parent: system.admin_config_content
+  weight: 50

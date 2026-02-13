@@ -1,0 +1,74 @@
+langcode: en-gb
+status: true
+dependencies:
+  config:
+    0: field.field.node.countdown.field_countdown_expiry_message
+    1: field.field.node.countdown.field_countdown_link_text
+    2: field.field.node.countdown.field_countdown_link_url
+    3: field.field.node.countdown.field_countdown_subtext
+    4: field.field.node.countdown.field_countdown_target_date
+    5: field.field.node.countdown.field_countdown_timezone
+    6: field.field.node.countdown.field_countdown_weight
+    7: node.type.countdown
+  module:
+    0: link
+    1: options
+    2: text
+    3: user
+id: node.countdown.default
+targetEntityType: node
+bundle: countdown
+mode: default
+content:
+  field_countdown_expiry_message:
+    type: text_default
+    label: above
+    settings:
+    third_party_settings:
+    weight: 106
+    region: content
+  field_countdown_link_text:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings:
+    weight: 105
+    region: content
+  field_countdown_link_url:
+    type: link
+    label: above
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings:
+    weight: 104
+    region: content
+  field_countdown_timezone:
+    type: list_default
+    label: above
+    settings:
+    third_party_settings:
+    weight: 103
+    region: content
+  field_countdown_weight:
+    type: number_integer
+    label: above
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings:
+    weight: 107
+    region: content
+  links:
+    settings:
+    third_party_settings:
+    weight: 100
+    region: content
+hidden:
+  field_countdown_subtext: true
+  field_countdown_target_date: true
+  langcode: true

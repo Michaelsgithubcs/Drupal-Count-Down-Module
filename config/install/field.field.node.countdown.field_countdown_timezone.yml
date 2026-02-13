@@ -1,0 +1,22 @@
+langcode: en-gb
+status: true
+dependencies:
+  config:
+    0: field.storage.node.field_countdown_timezone
+    1: node.type.countdown
+  module:
+    0: options
+id: node.countdown.field_countdown_timezone
+field_name: field_countdown_timezone
+entity_type: node
+bundle: countdown
+label: Timezone
+description: ''
+required: false
+translatable: false
+default_value:
+  0:
+    value: utc
+default_value_callback: ''
+settings:
+field_type: list_string

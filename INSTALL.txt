@@ -1,0 +1,336 @@
+INSTALLATION INSTRUCTIONS
+=========================
+
+REQUIREMENTS
+------------
+
+* Drupal 10.0 or higher (also compatible with Drupal 11)
+* PHP 8.1 or higher
+* Block module (core) - enabled by default
+* Datetime module (core) - enabled by default
+
+
+RECOMMENDED MODULES
+-------------------
+
+* Chaos Tools (ctools) - Enhances admin UI capabilities
+* Admin Toolbar - Makes navigating to countdown admin easier
+
+
+INSTALLATION
+------------
+
+### Method 1: Via Drupal Admin UI
+
+1. Download the site_countdown module
+2. Place it in: modules/custom/site_countdown
+3. Go to: Administration > Extend
+4. Find "Site Countdown" in the list
+5. Check the checkbox next to it
+6. Click "Install" at the bottom
+7. Clear cache: Administration > Configuration > Development > Performance > "Clear all caches"
+
+
+### Method 2: Via Drush (Recommended)
+
+1. Place module in: modules/custom/site_countdown
+
+2. Enable the module:
+   ```
+   drush en site_countdown -y
+   ```
+
+3. Clear cache:
+   ```
+   drush cr
+   ```
+
+
+### Method 3: Via Drupal Console
+
+1. Place module in: modules/custom/site_countdown
+
+2. Enable the module:
+   ```
+   drupal module:install site_countdown
+   ```
+
+3. Clear cache:
+   ```
+   drupal cache:rebuild
+   ```
+
+
+CONFIGURATION
+-------------
+
+### Step 1: Create a Countdown
+
+1. Navigate to: Structure > Countdowns
+   URL: /admin/structure/countdown
+
+2. Click "Add countdown"
+
+3. Fill in the form:
+   - Title: Main heading (Required)
+   - Machine name: Auto-generated (Required)
+   - Subtext: Descriptive text (Optional)
+   - Target Date: Date in YYYY-MM-DD format (Required)
+   - Target Time: Time in HH:MM:SS format (Required)
+   - Timezone: Select appropriate timezone (Required)
+   - Link URL: Internal path or external URL (Optional)
+   - Link Text: Button text (Optional)
+   - Hide on expiry: Check to auto-hide when expired
+   - Expiry Message: Message to show when expired (Optional)
+   - Active: Check to enable (Required for display)
+   - Weight: For ordering multiple countdowns (Default: 0)
+
+4. Click "Save"
+
+
+### Step 2: Place the Block
+
+1. Navigate to: Structure > Block layout
+   URL: /admin/structure/block
+
+2. Find your header region (or desired region)
+
+3. Click "Place block" in that region
+
+4. Search for: "Site Countdown Timer"
+
+5. Click "Place block" next to it
+
+6. Configure block settings (optional):
+   - Block title: Leave empty or set custom title
+   - Display title: Uncheck to hide block title
+   - Visibility settings: Configure as needed
+   - Region: Confirm correct region
+
+7. Click "Save block"
+
+8. The countdown should now appear on your site!
+
+
+### Step 3: Verify Installation
+
+1. Visit your site's homepage
+
+2. You should see the countdown in the header region
+
+3. Verify the countdown is updating every second
+
+4. Test on mobile device or resize browser window
+
+
+PERMISSIONS
+-----------
+
+Configure permissions at: People > Permissions
+URL: /admin/people/permissions#module-site_countdown
+
+Two permissions are available:
+
+1. "Administer countdowns"
+   - Grants: Create, edit, delete countdowns
+   - Recommended for: Site administrators, content managers
+   - Restrictive: Yes
+
+2. "View countdown timers"
+   - Grants: See countdown timers on the site
+   - Recommended for: All user roles
+   - Restrictive: No
+
+
+TROUBLESHOOTING
+---------------
+
+### Problem: Module won't enable
+
+Solution: Check requirements
+```
+drush pm:list --status=enabled | grep -E "(block|datetime)"
+```
+
+If missing, enable them:
+```
+drush en block datetime -y
+```
+
+
+### Problem: Countdown doesn't appear
+
+Solutions:
+1. Clear cache: drush cr
+2. Verify countdown is Active: /admin/structure/countdown
+3. Check block is placed: /admin/structure/block
+4. Verify permissions: /admin/people/permissions
+5. Check countdown isn't expired with hide_on_expiry enabled
+
+
+### Problem: Timer doesn't update
+
+Solutions:
+1. Check browser JavaScript console for errors (F12)
+2. Verify JavaScript is enabled in browser
+3. Clear browser cache (Ctrl+Shift+Delete)
+4. Test in different browser
+
+
+### Problem: Wrong timezone displayed
+
+Solutions:
+1. Check countdown timezone setting: /admin/structure/countdown
+2. Verify site timezone: /admin/config/regional/settings
+3. Ensure date/time format is correct (HH:MM:SS)
+
+
+### Problem: Styling looks broken
+
+Solutions:
+1. Clear Drupal cache: drush cr
+2. Clear browser cache
+3. Check for CSS conflicts in browser DevTools
+4. Verify CSS file is loading: View page source, search for "countdown.css"
+5. Rebuild theme: drush cache:rebuild
+
+
+UNINSTALLATION
+--------------
+
+### Before Uninstalling
+
+1. Remove the countdown block from all regions:
+   Structure > Block layout
+
+2. Delete all countdown entities:
+   Structure > Countdowns > Delete each countdown
+
+3. Export config if you want to save configurations:
+   ```
+   drush cex
+   ```
+
+
+### Uninstall via Drupal UI
+
+1. Go to: Administration > Extend > Uninstall
+2. Check "Site Countdown"
+3. Click "Uninstall"
+4. Confirm on the next page
+5. Clear cache
+
+
+### Uninstall via Drush
+
+```
+drush pm:uninstall site_countdown -y
+drush cr
+```
+
+
+### Clean Up
+
+After uninstalling, configuration files remain in the database.
+To completely remove all traces:
+
+```
+drush config:delete site_countdown.settings
+drush sql:query "DELETE FROM config WHERE name LIKE 'site_countdown.%'"
+drush cr
+```
+
+
+UPGRADING
+---------
+
+### Future Version Upgrades
+
+When a new version is released:
+
+1. Backup your database:
+   ```
+   drush sql:dump > backup.sql
+   ```
+
+2. Export current configuration:
+   ```
+   drush cex
+   ```
+
+3. Replace module files with new version
+
+4. Run database updates:
+   ```
+   drush updatedb
+   ```
+
+5. Clear cache:
+   ```
+   drush cr
+   ```
+
+6. Test thoroughly on development environment first!
+
+
+DEVELOPMENT & TESTING
+---------------------
+
+### Enable Development Mode
+
+In settings.local.php:
+
+```php
+// Disable caching
+$settings['cache']['bins']['render'] = 'cache.backend.null';
+$settings['cache']['bins']['page'] = 'cache.backend.null';
+$settings['cache']['bins']['dynamic_page_cache'] = 'cache.backend.null';
+
+// Twig debugging
+$settings['twig_debug'] = TRUE;
+$settings['twig_auto_reload'] = TRUE;
+$settings['twig_cache'] = FALSE;
+```
+
+
+### Code Standards Testing
+
+```bash
+# Install Coder
+composer require --dev drupal/coder
+
+# Register standards
+vendor/bin/phpcs --config-set installed_paths vendor/drupal/coder/coder_sniffer
+
+# Check code
+vendor/bin/phpcs --standard=Drupal,DrupalPractice modules/custom/site_countdown
+
+# Auto-fix
+vendor/bin/phpcbf --standard=Drupal modules/custom/site_countdown
+```
+
+
+SUPPORT
+-------
+
+For issues, questions, or feature requests:
+
+1. Check the README.md file
+2. Review this INSTALL.txt file
+3. Search existing issues
+4. Create a new issue with:
+   - Drupal version
+   - PHP version
+   - Steps to reproduce
+   - Expected vs actual behavior
+   - Screenshots if applicable
+
+
+MAINTAINERS
+-----------
+
+Current maintainers:
+* Professional Development Team
+
+This project has been sponsored by:
+* Your Organization Name

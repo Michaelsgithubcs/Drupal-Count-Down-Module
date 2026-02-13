@@ -1,0 +1,22 @@
+langcode: en-gb
+status: true
+dependencies:
+  config:
+    0: field.storage.node.field_countdown_weight
+    1: node.type.countdown
+id: node.countdown.field_countdown_weight
+field_name: field_countdown_weight
+entity_type: node
+bundle: countdown
+label: Weight
+description: ''
+required: false
+translatable: false
+default_value:
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer
